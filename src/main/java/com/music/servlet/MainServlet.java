@@ -21,17 +21,17 @@ public class MainServlet extends HttpServlet {
 	
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		String uri = req.getRequestURI();
+		String sp = req.getServletPath();
 		String contextPath = req.getContextPath();
-		System.out.println("MusicServlet:" + uri);
+		System.out.println("MusicServlet:" + sp);
 		String view = null;
-		if ( uri.contains("/MUSIC_MVC/music/form.ms") ) {
+		if ( sp.equals("/music/form.ms") ) {
 			view = MusicController.form(req, resp);
 		}
-		if ( uri.contains("/MUSIC_MVC/music/regist.ms") ) {
+		if ( sp.equals("/music/regist.ms") ) {
 			view = MusicController.regist(req, resp);
 		}
-		if ( uri.contains("/MUSIC_MVC/music/list.ms") ) {
+		if ( sp.equals("/music/list.ms") ) {
 			view = MusicController.list(req, resp);
 		}
 		if ( null == view ) {
