@@ -7,7 +7,7 @@
 		</div>
 		<hr>
 		<div>
-			<form id="frm1">
+			<form id="frm">
 				<span>1.제목을 입력하세요.</span><br>
 				<input type="text" id="title" name="title" placeholder="제목" maxlength="100"><br>
 				<br>
@@ -42,9 +42,9 @@
 					vocal.style.backgroundColor = "";
 					if ( confirm("음악이 등록됩니다.\n진행할까요?") ) {
 						let frm1 = document.getElementById('frm1');
-						frm1.action = '<c:url value="/music/regist.ms"/>';
-						frm1.method = 'post';
-						frm1.submit();
+						frm.action = '<c:url value="/music/regist.ms"/>';
+						frm.method = 'post';
+						frm.submit();
 					}
 				});
 			</script>
